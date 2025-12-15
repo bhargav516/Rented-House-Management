@@ -1,0 +1,117 @@
+databaseChangeLog:
+  - changeSet:
+      id: 009-create-rent-records-table
+      author: system
+      changes:
+        - createTable:
+            tableName: rent_records
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: house_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_rent_record_house
+                    references: houses(id)
+              - column:
+                  name: tenant_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_rent_record_tenant
+                    references: users(id)
+              - column:
+                  name: month
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: year
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: base_rent
+                  type: DECIMAL(10,2)
+                  constraints:
+                    nullable: false
+                  defaultValue: 0.00
+              - column:
+                  name: maintenance_charge
+                  type: DECIMAL(10,2)
+                  constraints:
+                    nullable: false
+                  defaultValue: 0.00
+              - column:
+                  name: electricity_charge
+                  type: DECIMAL(10,2)
+                  constraints:
+                    nullable: false
+                  defaultValue: 0.00
+              - column:
+                  name: arrears
+                  type: DECIMAL(10,2)
+                  constraints:
+                    nullable: false
+                  defaultValue: 0.00
+              - column:
+                  name: total_amount
+                  type: DECIMAL(10,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: paid_amount
+                  type: DECIMAL(10,2)
+                  constraints:
+                    nullable: false
+                  defaultValue: 0.00
+              - column:
+                  name: balance
+                  type: DECIMAL(10,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+                  defaultValue: 'PENDING'
+              - column:
+                  name: due_date
+                  type: DATE
+                  constraints:
+                    nullable: true
+              - column:
+                  name: notes
+                  type: VARCHAR(500)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: generated_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: rent_records
+            columnNames: house_id, month, year
+            constraintName: uk_rent_record_house_month_year
+

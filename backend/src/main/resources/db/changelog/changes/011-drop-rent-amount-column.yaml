@@ -1,0 +1,28 @@
+databaseChangeLog:
+  - changeSet:
+      id: 011-drop-rent-amount-column
+      author: system
+      preConditions:
+        - onFail: MARK_RAN
+        - columnExists:
+            tableName: houses
+            columnName: rent_amount
+      changes:
+        # First, copy any rent_amount values to base_rent if base_rent is null
+        - sql:
+            sql: >
+              UPDATE houses 
+              SET base_rent = rent_amount 
+              WHERE base_rent IS NULL AND rent_amount IS NOT NULL;
+        # Then drop the rent_amount column
+        - dropColumn:
+            tableName: houses
+            columnName: rent_amount
+      rollback:
+        - addColumn:
+            tableName: houses
+            columns:
+              - column:
+                  name: rent_amount
+                  type: DECIMAL(10,2)
+

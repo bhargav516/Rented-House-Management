@@ -1,0 +1,49 @@
+# Java/Maven
+backend/target/
+backend/.mvn/
+backend/mvnw
+backend/mvnw.cmd
+*.class
+*.jar
+*.war
+*.ear
+*.iml
+.idea/
+.vscode/
+
+# Spring Boot
+backend/application-local.yml
+backend/application-prod.yml
+
+# Liquibase
+backend/src/main/resources/liquibase.properties
+backend/liquibase.properties
+*.lock
+
+# Node/NPM
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+.npm
+.pnpm-store
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Uploads
+uploads/
+*.log
+
+# Docker
+.docker/
+
+# IDE
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+

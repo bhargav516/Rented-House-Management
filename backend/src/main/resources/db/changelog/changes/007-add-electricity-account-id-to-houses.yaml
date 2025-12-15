@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - changeSet:
+      id: 007-add-electricity-account-id-to-houses
+      author: system
+      changes:
+        - addColumn:
+            tableName: houses
+            columns:
+              - column:
+                  name: electricity_account_id
+                  type: VARCHAR(100)
+                  remarks: "Electricity account ID/BESCOM ID for utility bill tracking"
+      rollback:
+        - dropColumn:
+            tableName: houses
+            columnName: electricity_account_id
+

@@ -1,0 +1,25 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/changes/001-create-users-table.yaml
+  - include:
+      file: db/changelog/changes/002-create-buildings-table.yaml
+  - include:
+      file: db/changelog/changes/003-create-floors-table.yaml
+  - include:
+      file: db/changelog/changes/004-create-houses-table.yaml
+  - include:
+      file: db/changelog/changes/005-create-documents-table.yaml
+  - include:
+      file: db/changelog/changes/006-create-indexes.yaml
+  - include:
+      file: db/changelog/changes/007-add-electricity-account-id-to-houses.yaml
+  - include:
+      file: db/changelog/changes/008-add-rent-fields-to-houses.yaml
+  - include:
+      file: db/changelog/changes/009-create-rent-records-table.yaml
+  - include:
+      file: db/changelog/changes/010-create-rent-transactions-table.yaml
+  - include:
+      file: db/changelog/changes/011-drop-rent-amount-column.yaml
+
+

@@ -1,0 +1,105 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-create-houses-table
+      author: system
+      changes:
+        - createTable:
+            tableName: houses
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_houses
+              - column:
+                  name: house_number
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: house_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: house_type
+                  type: varchar(30)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: number_of_rooms
+                  type: integer
+                  constraints:
+                    nullable: false
+              - column:
+                  name: number_of_bathrooms
+                  type: integer
+              - column:
+                  name: area_in_sq_ft
+                  type: double
+              - column:
+                  name: rent_amount
+                  type: decimal(10,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: security_deposit
+                  type: decimal(10,2)
+              - column:
+                  name: amenities
+                  type: varchar(1000)
+              - column:
+                  name: description
+                  type: varchar(1000)
+              - column:
+                  name: floor_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_houses_floor
+                    references: floors(id)
+              - column:
+                  name: tenant_id
+                  type: bigint
+                  constraints:
+                    foreignKeyName: fk_houses_tenant
+                    references: users(id)
+              - column:
+                  name: occupancy_status
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: varchar(30)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: occupied_date
+                  type: timestamp
+              - column:
+                  name: vacated_date
+                  type: timestamp
+              - column:
+                  name: created_at
+                  type: timestamp
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: houses
+            columnNames: floor_id, house_number
+            constraintName: uk_houses_floor_number
+      rollback:
+        - dropTable:
+            tableName: houses
+
+

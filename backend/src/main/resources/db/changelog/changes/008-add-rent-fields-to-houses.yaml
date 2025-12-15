@@ -1,0 +1,21 @@
+databaseChangeLog:
+  - changeSet:
+      id: 008-add-rent-fields-to-houses
+      author: system
+      changes:
+        - addColumn:
+            tableName: houses
+            columns:
+              - column:
+                  name: base_rent
+                  type: DECIMAL(10,2)
+                  constraints:
+                    nullable: true
+                  defaultValue: 0.00
+              - column:
+                  name: maintenance_charge
+                  type: DECIMAL(10,2)
+                  constraints:
+                    nullable: true
+                  defaultValue: 0.00
+

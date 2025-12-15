@@ -1,0 +1,116 @@
+databaseChangeLog:
+  - changeSet:
+      id: 006-create-indexes
+      author: system
+      changes:
+        - createIndex:
+            tableName: users
+            indexName: idx_users_email
+            columns:
+              - column:
+                  name: email
+        - createIndex:
+            tableName: users
+            indexName: idx_users_role
+            columns:
+              - column:
+                  name: role
+        - createIndex:
+            tableName: users
+            indexName: idx_users_status
+            columns:
+              - column:
+                  name: status
+        - createIndex:
+            tableName: buildings
+            indexName: idx_buildings_landlord
+            columns:
+              - column:
+                  name: landlord_id
+        - createIndex:
+            tableName: buildings
+            indexName: idx_buildings_city
+            columns:
+              - column:
+                  name: city
+        - createIndex:
+            tableName: floors
+            indexName: idx_floors_building
+            columns:
+              - column:
+                  name: building_id
+        - createIndex:
+            tableName: houses
+            indexName: idx_houses_floor
+            columns:
+              - column:
+                  name: floor_id
+        - createIndex:
+            tableName: houses
+            indexName: idx_houses_tenant
+            columns:
+              - column:
+                  name: tenant_id
+        - createIndex:
+            tableName: houses
+            indexName: idx_houses_occupancy
+            columns:
+              - column:
+                  name: occupancy_status
+        - createIndex:
+            tableName: documents
+            indexName: idx_documents_user
+            columns:
+              - column:
+                  name: user_id
+        - createIndex:
+            tableName: documents
+            indexName: idx_documents_house
+            columns:
+              - column:
+                  name: house_id
+        - createIndex:
+            tableName: documents
+            indexName: idx_documents_type
+            columns:
+              - column:
+                  name: document_type
+      rollback:
+        - dropIndex:
+            tableName: users
+            indexName: idx_users_email
+        - dropIndex:
+            tableName: users
+            indexName: idx_users_role
+        - dropIndex:
+            tableName: users
+            indexName: idx_users_status
+        - dropIndex:
+            tableName: buildings
+            indexName: idx_buildings_landlord
+        - dropIndex:
+            tableName: buildings
+            indexName: idx_buildings_city
+        - dropIndex:
+            tableName: floors
+            indexName: idx_floors_building
+        - dropIndex:
+            tableName: houses
+            indexName: idx_houses_floor
+        - dropIndex:
+            tableName: houses
+            indexName: idx_houses_tenant
+        - dropIndex:
+            tableName: houses
+            indexName: idx_houses_occupancy
+        - dropIndex:
+            tableName: documents
+            indexName: idx_documents_user
+        - dropIndex:
+            tableName: documents
+            indexName: idx_documents_house
+        - dropIndex:
+            tableName: documents
+            indexName: idx_documents_type
+
+
